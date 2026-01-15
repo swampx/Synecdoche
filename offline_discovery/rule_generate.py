@@ -75,7 +75,7 @@ def calculate_cluster_representations(cluster):
     max_vals = np.max(cluster_array, axis=0)
     means = np.mean(cluster_array, axis=0)
     stds = np.std(cluster_array, axis=0)
-    weights = 1 / (stds + 1)
+    weights = 1 / (stds + 1) ** 2
     # Construct range format (using variance as offset to expand range)
     range_list = []
     for i in range(len(min_vals)):
@@ -188,7 +188,7 @@ def find_high_activation_snippets(input_seq, cam, max_length):
         activations = cam[i].squeeze()
 
         # Calculate dynamic threshold
-        threshold = np.mean(activations) + 1.5 * np.std(activations)
+        threshold = np.mean(activations) + 1.0 * np.std(activations)
         j = 0
 
         while j < len(activations):
@@ -335,5 +335,6 @@ def generate_rules(model, train_seq_datagen, class_name, sample_num, rule_dir,
     final_json_path = rule_dir + class_name + '.json'
     with open(final_json_path, 'w') as file:
         json.dump(filtered_shapelets, file, indent=2)
+
 
     return filtered_shapelets
